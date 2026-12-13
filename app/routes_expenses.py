@@ -54,8 +54,7 @@ def _check_participants(payload, members):
 
 
 def _check_expense(payload, members):
-    if not isinstance(payload, dict):
-        raise ValueError("body")
+    
     payer = _check_payer(payload, members)
     amount = _check_amount(payload)
     description = _check_description(payload)
