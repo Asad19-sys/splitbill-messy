@@ -7,11 +7,8 @@ _RUPEE_AMOUNT = re.compile(r"^(?:0|[1-9][0-9]*)\.([0-9]{2})$")
 def to_float(value):
     if not isinstance(value, str) or _RUPEE_AMOUNT.fullmatch(value) is None:
         raise ValueError("amount")
-    try:
-        amount = Decimal(value)
-    except InvalidOperation as exc:
-        raise ValueError("amount") from exc
-    if not amount.is_finite() or amount <= 0:
+    amount = Decimal(value)
+    if amount <= 0:
         raise ValueError("amount")
     return amount
 
