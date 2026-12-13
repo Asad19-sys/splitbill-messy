@@ -1,7 +1,6 @@
 import re
 from decimal import Decimal, InvalidOperation
 
-
 _RUPEE_AMOUNT = re.compile(r"^(?:0|[1-9][0-9]*)\.([0-9]{2})$")
 
 
